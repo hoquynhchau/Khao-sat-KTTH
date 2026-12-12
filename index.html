@@ -44,8 +44,11 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset
 <header class="hero"><div class="wrap">
 <h1>Mức độ thực hiện và mức độ quan trọng của các chỉ số đánh giá dự án đầu tư công đường bộ theo kinh tế tuần hoàn</h1>
 <p class="lead">Kính gửi Quý chuyên gia. Nhóm nghiên cứu đang xây dựng bộ 24 chỉ số đánh giá hiệu quả dự án đầu tư công đường bộ theo định hướng kinh tế tuần hoàn. Ý kiến của Quý chuyên gia dùng để xác định trọng số của từng nhóm, tiêu chí và chỉ số. Quý chuyên gia trả lời theo kinh nghiệm chung, không đánh giá một dự án cụ thể.</p>
+<div class="defs-box"><p class="dt">Một số khái niệm dùng trong phiếu</p>
+<p><b>Kinh tế tuần hoàn</b> là mô hình kinh tế trong đó các hoạt động thiết kế, sản xuất, tiêu dùng và dịch vụ nhằm giảm khai thác nguyên liệu, vật liệu, kéo dài vòng đời sản phẩm, hạn chế chất thải phát sinh và giảm thiểu tác động xấu đến môi trường (khoản 1 Điều 142 Luật Bảo vệ môi trường năm 2020). Trong hoạt động xây dựng đường bộ, kinh tế tuần hoàn thể hiện ở việc thiết kế, thi công, khai thác và bảo trì công trình theo hướng giảm vật liệu khai thác mới, sử dụng vật liệu tái chế, tái sử dụng cấu kiện, kéo dài tuổi thọ công trình và hạn chế chất thải xây dựng phải chôn lấp.</p>
+<p><b>Hiệu quả dự án đầu tư công</b> là mức độ dự án đạt được mục tiêu đầu tư và tạo ra lợi ích kinh tế – xã hội, môi trường so với nguồn lực đã sử dụng, xét trên toàn vòng đời dự án. Trong phiếu này, hiệu quả được xem xét theo ba nhóm: hiệu quả kinh tế – xã hội; hiệu quả phát triển bền vững; hiệu quả kinh tế tuần hoàn trong sử dụng tài nguyên.</p></div>
 <ul class="facts"><li>Khoảng 20 phút</li><li>5 phần</li><li>Tự kiểm tra tính nhất quán</li><li>Giữ kín danh tính, chỉ công bố số liệu tổng hợp</li></ul>
-<p class="small mut">Liên hệ: Hồ Thị Quỳnh Châu, Trường Đại học Công nghệ Giao thông vận tải – <span id="contactline">hoquynhchau@gmail.com</span>. Câu trả lời được lưu tạm trên trình duyệt của Quý chuyên gia cho đến khi gửi.</p>
+<p class="small mut">Liên hệ: Hồ Thị Quỳnh Châu, Nhóm nghiên cứu về kinh tế tuần hoàn trong xây dựng đường bộ – <span id="contactline">hoquynhchau@gmail.com</span>. Câu trả lời được lưu tạm trên trình duyệt của Quý chuyên gia cho đến khi gửi.</p>
 </div></header>
 
 <style>
@@ -81,7 +84,7 @@ textarea{min-height:88px}
 
 <section class="sec" id="secC"><div class="wrap">
 <h2><span>C</span>Tự đánh giá chuyên môn</h2>
-<div class="card"><p class="q">C1. Xếp hạng ba nhóm theo mức độ am hiểu của Quý chuyên gia <small>(1 = am hiểu nhất; mỗi thứ hạng dùng một lần)</small></p><div id="partC"></div></div>
+<div class="card"><p class="q">C1. Xếp hạng ba nhóm theo mức độ am hiểu của Quý chuyên gia <small>(đánh dấu một ô ở mỗi dòng; 1 = am hiểu nhất, 3 = ít am hiểu nhất; mỗi cột chỉ đánh dấu một lần)</small></p><div id="partC"></div></div>
 </div></section>
 
 <style>
@@ -94,6 +97,7 @@ textarea{min-height:88px}
 .rank li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;margin:6px 0;background:var(--bg)}
 .rank li::before{counter-increment:r;content:counter(r);font-weight:700;width:1.4em;text-align:center;color:var(--acc)}
 .rank li span{flex:1}
+.defs-box{border-left:3px solid var(--acc);background:var(--bg2,rgba(0,0,0,.03));padding:10px 14px;margin:12px 0;border-radius:6px}.defs-box p{margin:6px 0;line-height:1.55}.defs-box .dt{font-weight:700;font-size:14px}.ctab{border-collapse:collapse;width:100%}.ctab th,.ctab td{border:1px solid var(--line);padding:10px;vertical-align:middle}.ctab th{font-size:13px;color:var(--mut);font-weight:600}.ctab th:not(:first-child),.ctab td:not(:first-child){width:64px;text-align:center}.ctick{display:flex;justify-content:center;align-items:center;cursor:pointer;min-height:32px}.ctick input{width:20px;height:20px;cursor:pointer;accent-color:var(--acc)}
 .rktab{border-collapse:collapse;width:100%;margin:4px 0 8px}.rktab th,.rktab td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}.rktab th:last-child,.rktab td:last-child{width:110px;text-align:center}.rktab th{font-size:13px;color:var(--mut);font-weight:600}.rkin{width:56px;height:44px;text-align:center;font-size:20px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.rkin:focus{outline:2px solid var(--acc);border-color:var(--acc)}.rkin.err{border-color:var(--bad);background:var(--bads)}.rk{display:inline-block;min-width:1.5em;text-align:center;font-weight:700;color:var(--acc)}
 .mv{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:18px}
 .mv:disabled{opacity:.3;cursor:default}
@@ -207,9 +211,9 @@ $('#partB').addEventListener('change',e=>{S.B[e.target.name.slice(1)]=e.target.v
 
 /* ===== Phần C ===== */
 function renderC(){
- $('#partC').innerHTML=D.G.map(g=>`<div data-req="C${g.id}"><p class="q">${esc(g.n)}</p><div class="opts">${[1,2,3].map(r=>`<label class="chip"><input type="radio" name="C${g.id}" value="${r}" ${S.C[g.id]==r?'checked':''}>Thứ ${r}</label>`).join('')}</div><div class="flag">Chưa xếp hạng.</div></div>`).join('')+'<div class="flag" id="cdup">Mỗi thứ hạng chỉ dùng cho một nhóm.</div>';
+ $('#partC').innerHTML=`<table class="ctab"><thead><tr><th>Nhóm hiệu quả</th>${[1,2,3].map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>${D.G.map(g=>`<tr data-req="C${g.id}"><td>${esc(g.n)}<div class="flag">Chưa xếp hạng.</div></td>${[1,2,3].map(r=>`<td><label class="ctick"><input type="radio" name="C${g.id}" value="${r}" ${S.C[g.id]==r?'checked':''} aria-label="${esc(g.n)} – thứ hạng ${r}"></label></td>`).join('')}</tr>`).join('')}</tbody></table><div class="flag" id="cdup">Mỗi thứ hạng chỉ dùng cho một nhóm.</div>`;
 }
-$('#partC').addEventListener('change',e=>{S.C[e.target.name.slice(1)]=Number(e.target.value);update()});
+$('#partC').addEventListener('change',e=>{const g=e.target.name.slice(1),v=Number(e.target.value);D.G.forEach(x=>{if(x.id!==g&&S.C[x.id]===v)delete S.C[x.id]});S.C[g]=v;renderC();update()});
 
 /* ===== Phần D: xếp hạng + so sánh cặp + CR ===== */
 function tplPairs(m){const r=[];m.ch.forEach((a,i)=>m.ch.slice(i+1).forEach((b,k)=>r.push({a,b,q:`${m.q[i]}.${k+1}`})));return r}
