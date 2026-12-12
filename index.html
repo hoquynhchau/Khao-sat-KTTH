@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu khảo sát chuyên gia – Trọng số chỉ số dự án đường bộ theo KTTH</title>
+<meta name="claude:search" content="Phiếu khảo sát chuyên gia trực tuyến bằng tiếng Việt về mức độ thực hiện và mức độ quan trọng của 24 chỉ số đánh giá dự án đầu tư công đường bộ theo kinh tế tuần hoàn. Người trả lời chấm điểm, xếp hạng rồi so sánh cặp theo thang 9 mức; trang tự kiểm tra tính nhất quán và tạo mã phiếu để gửi. Có khu gộp phiếu cho nhóm nghiên cứu. Dạng biểu mẫu khảo sát AHP một cột.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: biểu mẫu nghiên cứu khoa học, trang trọng, dễ đọc, không trang trí thừa.
+   IDEA: tờ phiếu khảo sát in trên giấy kẻ, mỗi phần là một tờ có số thứ tự và dấu kiểm.
+   PICTURE: chính biểu mẫu; thanh vạch kẻ đường màu vàng làm thanh tiến độ.
+   COLOUR: nền trắng ngà, chữ xanh đá đậm #1d2b33, nhấn vàng vạch kẻ đường #e0a800, đỏ gạch cho cảnh báo.
+   TYPE/LAYOUT: Be Vietnam Pro; một cột tối đa 820px; thanh tiến độ dính trên cùng. */
+:root{color-scheme:light dark;--bg:light-dark(#faf8f3,#141b1f);--card:light-dark(#ffffff,#1c252b);--ink:light-dark(#1d2b33,#e8eef1);--mut:light-dark(#5b6b74,#9fb0b9);--line:light-dark(#dfe3e1,#30404a);--acc:light-dark(#e0a800,#f2c14e);--accs:light-dark(#fff4d1,#3a3216);--ok:light-dark(#1f7a4d,#5fd49a);--oks:light-dark(#e3f4ea,#173528);--bad:light-dark(#b3362b,#ff8a7e);--bads:light-dark(#fbe6e3,#3d1f1c);--sel:light-dark(#1d2b33,#f2c14e);--selink:light-dark(#ffffff,#141b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:0 0 12px;text-wrap:balance}h2{font-size:24px;line-height:1.2;margin:0 0 6px}h3{font-size:18px;margin:22px 0 6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,14px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.top b{font-size:14px;white-space:nowrap}
+.road{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden;position:relative}
+.road i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--acc) 0 22px,transparent 22px 30px);transition:width .3s}
+.pct{font-size:14px;font-variant-numeric:tabular-nums;width:3.2em;text-align:right}
+.hero{padding:clamp(28px,5vw,56px) 0 8px}
+.lead{font-size:17px;max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--acc);margin-right:8px}
+</style>
+<div class="top" id="topbar"><div class="wrap"><b id="toptitle">Phiếu khảo sát chuyên gia</b><div class="road" aria-hidden="true"><i id="bar" style="width:0"></i></div><span class="pct" id="pct">0%</span></div></div>
+
+<main id="survey">
+<header class="hero"><div class="wrap">
+<h1>Mức độ thực hiện và mức độ quan trọng của các chỉ số đánh giá dự án đầu tư công đường bộ theo kinh tế tuần hoàn</h1>
+<p class="lead">Kính gửi Quý chuyên gia. Nhóm nghiên cứu đang xây dựng bộ 24 chỉ số đánh giá hiệu quả dự án đầu tư công đường bộ theo định hướng kinh tế tuần hoàn. Ý kiến của Quý chuyên gia dùng để xác định trọng số của từng nhóm, tiêu chí và chỉ số. Quý chuyên gia trả lời theo kinh nghiệm chung, không đánh giá một dự án cụ thể.</p>
+<ul class="facts"><li>Khoảng 20 phút</li><li>5 phần</li><li>Tự kiểm tra tính nhất quán</li><li>Giữ kín danh tính, chỉ công bố số liệu tổng hợp</li></ul>
+<p class="small mut">Liên hệ: Hồ Thị Quỳnh Châu, Trường Đại học Công nghệ Giao thông vận tải – <span id="contactline">hoquynhchau@gmail.com</span>. Câu trả lời được lưu tạm trên trình duyệt của Quý chuyên gia cho đến khi gửi.</p>
+</div></header>
+
+<style>
+.sec{padding:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin:14px 0}
+.sec h2 span{color:var(--acc);margin-right:8px}
+.q{margin:18px 0 6px;font-weight:600}.q small{font-weight:400;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);line-height:1.25}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.chip:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=email],textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+textarea{min-height:88px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink)}
+.need{border-color:var(--bad)!important}
+.flag{display:none;color:var(--bad);font-size:14px;margin-top:4px}.show-need .need+.flag,.show-need .flag.on{display:block}
+</style>
+<section class="sec" id="secA"><div class="wrap">
+<h2><span>A</span>Thông tin chung</h2>
+<div class="card">
+<label class="consent"><input type="checkbox" id="consent"> Tôi đồng ý tham gia khảo sát. Việc tham gia là tự nguyện; tôi có thể dừng bất cứ lúc nào.</label>
+<div id="partA"></div>
+</div></div></section>
+
+<section class="sec" id="secB"><div class="wrap">
+<h2><span>B</span>Mức độ thực hiện của chỉ số</h2>
+<p>Theo kinh nghiệm của Quý chuyên gia, nội dung của mỗi chỉ số hiện được thực hiện đến mức nào trong các dự án đầu tư công đường bộ ở Việt Nam? Chỉ số được coi là “thực hiện” khi dự án có tính toán, áp dụng hoặc đáp ứng nội dung của chỉ số đó. Chọn từ 0 (chưa thực hiện) đến 10 (thực hiện đầy đủ).</p>
+<details class="card small"><summary><b>Ý nghĩa các mức điểm</b></summary><div id="scaleB"></div></details>
+<div id="partB"></div>
+</div></section>
+
+<section class="sec" id="secC"><div class="wrap">
+<h2><span>C</span>Tự đánh giá chuyên môn</h2>
+<div class="card"><p class="q">C1. Xếp hạng ba nhóm theo mức độ am hiểu của Quý chuyên gia <small>(1 = am hiểu nhất; mỗi thứ hạng dùng một lần)</small></p><div id="partC"></div></div>
+</div></section>
+
+<style>
+.mx{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.mxh{padding:16px clamp(16px,3vw,24px);border-bottom:1px solid var(--line)}
+.mxh h3{margin:0 0 4px}.mxb{padding:4px clamp(16px,3vw,24px) 18px}
+.defs{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}.defs b{color:var(--ink);font-weight:600}
+.step{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mut);margin:16px 0 8px}
+.rank{list-style:none;margin:0;padding:0;counter-reset:r}
+.rank li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;margin:6px 0;background:var(--bg)}
+.rank li::before{counter-increment:r;content:counter(r);font-weight:700;width:1.4em;text-align:center;color:var(--acc)}
+.rank li span{flex:1}
+.rktab{border-collapse:collapse;width:100%;margin:4px 0 8px}.rktab th,.rktab td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}.rktab th:last-child,.rktab td:last-child{width:110px;text-align:center}.rktab th{font-size:13px;color:var(--mut);font-weight:600}.rkin{width:56px;height:44px;text-align:center;font-size:20px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.rkin:focus{outline:2px solid var(--acc);border-color:var(--acc)}.rkin.err{border-color:var(--bad);background:var(--bads)}.rk{display:inline-block;min-width:1.5em;text-align:center;font-weight:700;color:var(--acc)}
+.mv{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:18px}
+.mv:disabled{opacity:.3;cursor:default}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--sel);background:var(--sel);color:var(--selink);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.pair{border-top:1px dashed var(--line);padding:12px 0}
+.pair .lbl{margin:0 0 8px}.chip.sug{border-style:dashed;border-color:var(--acc);border-width:2px}.pair .lbl b{font-weight:600}
+.verdict{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.verdict.ok{background:var(--oks);color:var(--ok)}.verdict.bad{background:var(--bads);color:var(--ink);border:1px solid var(--bad)}
+.verdict.bad b{color:var(--bad)}
+.kr{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);margin-top:12px}
+.kr input,.keep input{width:20px;height:20px;accent-color:var(--ink)}
+.keep{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+</style>
+<section class="sec" id="secD"><div class="wrap">
+<h2><span>D</span>Mức độ quan trọng</h2>
+<p>Mỗi nhóm so sánh gồm hai bước. <b>Bước 1:</b> điền thứ hạng cho từng yếu tố vào ô trống: 1 là quan trọng nhất, số lớn nhất là ít quan trọng nhất; mỗi số chỉ dùng một lần. <b>Bước 2:</b> với từng cặp, cho biết yếu tố xếp trên quan trọng hơn yếu tố xếp dưới ở mức nào; các cặp liền kề được hỏi trước, sau đó trang gợi ý mức cho các cặp cách xa. Trang sẽ báo nếu các mức đã chọn chưa thật nhất quán để Quý chuyên gia xem lại.</p>
+<div class="card small"><b>Các mức:</b> Ngang nhau · Hơn một chút · Hơn rõ rệt · Hơn nhiều · Vượt trội hoàn toàn. Ví dụ: xếp A trên B, rồi chọn “Hơn rõ rệt” nghĩa là A quan trọng hơn B rõ rệt. Nếu thực sự không đủ hiểu biết về một nhóm so sánh, có thể đánh dấu ô “không đủ hiểu biết” ở cuối nhóm đó.</div>
+<div id="partD"></div>
+</div></section>
+
+<section class="sec" id="secE"><div class="wrap">
+<h2><span>E</span>Góp ý</h2>
+<div class="card" id="partE"></div>
+</div></section>
+
+<style>
+.done{padding:20px 0 60px}
+.issues{margin:8px 0 0;padding-left:20px}.issues a{color:inherit}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:110px;word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.note{font-size:14px;color:var(--mut)}
+</style>
+<section class="done" id="secF"><div class="wrap">
+<div class="card">
+<h2>Kiểm tra và gửi phiếu</h2>
+<div id="check"></div>
+<div class="row"><button class="btn" id="mk">Hoàn tất và tạo mã phiếu</button><button class="btn ghost" id="showneed">Chỉ ra các câu còn thiếu</button></div>
+<div id="out" hidden>
+<p class="q">Mã phiếu của Quý chuyên gia</p>
+<textarea class="code" id="code" readonly></textarea>
+<div class="row"><a class="btn" id="sendform" hidden target="_blank" rel="noopener">Gửi phiếu qua Google Form</a><button class="btn ghost" id="copy">Sao chép mã phiếu</button></div>
+<p class="note" id="sendnote"></p>
+</div>
+</div></div></section>
+</main>
+
+<style>
+#admin{padding:24px 0 60px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.warn{color:var(--bad);font-weight:600}
+</style>
+<main id="admin" hidden><div class="wrap">
+<h1>Gộp phiếu khảo sát</h1>
+<p>Dán các mã phiếu nhận được (mỗi mã một dòng, bắt đầu bằng <code>SFAHP1.</code>). Mã chuyên gia được đánh số E01, E02… theo thứ tự dán. Kết quả xuất theo cột của mẫu nhập liệu (sheet 01, 04, 05, 06) để dán vào Excel.</p>
+<textarea class="code" id="codes" placeholder="SFAHP1.eyJ2Ijo..."></textarea>
+<div class="row"><button class="btn" id="merge">Gộp phiếu</button><button class="btn ghost" id="demo">Thử với 3 phiếu mẫu</button></div>
+<div id="adminout"></div>
+</div></main>
+<script type="application/json" id="data">{"G": [{"id": "I", "n": "Hiệu quả kinh tế – xã hội"}, {"id": "II", "n": "Hiệu quả phát triển bền vững"}, {"id": "III", "n": "Hiệu quả kinh tế tuần hoàn trong sử dụng tài nguyên"}], "CR": [{"id": "1.1", "n": "Hiệu quả kinh tế tổng thể", "d": "kết quả phân tích chi phí – lợi ích kinh tế, mức đạt mục tiêu và kiểm soát chi phí đầu tư"}, {"id": "1.2", "n": "Hiệu quả xã hội trực tiếp", "d": "khả năng tiếp cận, tham vấn cộng đồng và mức phục vụ của tuyến đường"}, {"id": "2.1", "n": "Bảo vệ môi trường, thích ứng với biến đổi khí hậu", "d": "kiểm soát ô nhiễm khi thi công, khả năng chống chịu thời tiết cực đoan, mua sắm xanh"}, {"id": "2.2", "n": "Tiết kiệm tài nguyên, năng lượng khi vận hành", "d": "giảm nước tiêu thụ, sử dụng điện năng tái tạo tại chỗ"}, {"id": "2.3", "n": "Quản trị minh bạch, trách nhiệm giải trình", "d": "công khai thông tin, đấu thầu qua mạng, kiểm tra, kiểm toán"}, {"id": "3.1", "n": "Tối ưu hóa sử dụng vật liệu", "d": "dùng vật liệu tái chế, giảm khối lượng vật liệu đầu vào"}, {"id": "3.2", "n": "Giảm chất thải xây dựng phải chôn lấp", "d": "tái sử dụng, tái chế, thu hồi chất thải xây dựng"}, {"id": "3.3", "n": "Duy trì giá trị, kéo dài vòng đời tài sản", "d": "tái sử dụng cấu kiện, tăng tuổi thọ, khả năng nâng cấp, mở rộng"}, {"id": "3.4", "n": "Thiết kế, quản trị thông tin hỗ trợ tuần hoàn", "d": "thiết kế dễ tháo dỡ, tiêu chuẩn hóa, phân lớp, lưu thông tin vòng đời"}], "IND": [{"id": "1.1.1", "n": "Giá trị hiện tại ròng kinh tế (ENPV)", "d": "Giá trị hiện tại của lợi ích kinh tế trừ chi phí kinh tế, chiết khấu theo tỷ suất chiết khấu xã hội."}, {"id": "1.1.2", "n": "Tỷ suất hoàn vốn nội bộ kinh tế (EIRR)", "d": "Tỷ suất chiết khấu làm ENPV bằng 0."}, {"id": "1.1.3", "n": "Tỷ số lợi ích – chi phí kinh tế (EBCR)", "d": "Giá trị hiện tại của lợi ích kinh tế chia cho giá trị hiện tại của chi phí kinh tế."}, {"id": "1.1.4", "n": "Mức độ đạt mục tiêu dự án", "d": "Quy mô, tiến độ, tính đồng bộ thực tế so với mục tiêu trong chủ trương, quyết định đầu tư."}, {"id": "1.1.5", "n": "Kiểm soát biến động chi phí đầu tư", "d": "Chênh lệch giữa chi phí thực tế và tổng mức đầu tư được duyệt, so với chi phí dự phòng."}, {"id": "1.2.1", "n": "Khả năng tiếp cận của nhóm dễ bị tổn thương", "d": "Tỷ lệ hạng mục đáp ứng quy chuẩn không rào cản (ram dốc, tay vịn, gạch dẫn hướng…)."}, {"id": "1.2.2", "n": "Tham vấn và tham gia của cộng đồng", "d": "Tỷ lệ ý kiến của cộng đồng được tiếp nhận, phản hồi và tiếp thu."}, {"id": "1.2.3", "n": "Mức phục vụ thực tế so với yêu cầu", "d": "Mức phục vụ thực tế (hệ số sử dụng khả năng thông hành) so với mức yêu cầu khi phê duyệt dự án."}, {"id": "2.1.1", "n": "Bảo vệ môi trường khi thi công", "d": "Mức độ thực hiện các biện pháp kiểm soát ô nhiễm, quan trắc và xử lý sự cố môi trường."}, {"id": "2.1.2", "n": "Thích ứng với biến đổi khí hậu", "d": "Khả năng chống chịu, phục hồi của kết cấu, hệ thống thoát nước trước lũ lụt, sạt lở."}, {"id": "2.1.3", "n": "Mua sắm xanh", "d": "Tỷ lệ giá trị gói thầu có tiêu chí ưu tiên sản phẩm có Nhãn sinh thái Việt Nam hoặc tương đương."}, {"id": "2.2.1", "n": "Giảm lượng nước tiêu thụ khi vận hành", "d": "Tỷ lệ nước tiết kiệm được nhờ tưới tự động, tưới tiết kiệm."}, {"id": "2.2.2", "n": "Sử dụng điện năng tái tạo tại chỗ", "d": "Tỷ lệ điện năng tái tạo tại chỗ trên tổng điện năng tiêu thụ khi vận hành."}, {"id": "2.3.1", "n": "Công khai, minh bạch và trách nhiệm giải trình", "d": "Mức đáp ứng danh mục: đấu thầu qua mạng, công khai báo cáo đánh giá tác động môi trường, kiểm tra, kiểm toán."}, {"id": "3.1.1", "n": "Sử dụng vật liệu tái chế", "d": "Tỷ lệ khối lượng vật liệu tái chế trên tổng khối lượng vật liệu đầu vào."}, {"id": "3.1.2", "n": "Giảm khối lượng vật liệu đầu vào", "d": "Khối lượng vật liệu giảm được so với phương án cơ sở nhờ tối ưu thiết kế, kết cấu."}, {"id": "3.2.1", "n": "Giảm chất thải phải chôn lấp", "d": "Tỷ lệ chất thải xây dựng được tái sử dụng, tái chế hoặc thu hồi."}, {"id": "3.3.1", "n": "Tái sử dụng trực tiếp cấu kiện", "d": "Tỷ lệ cấu kiện, vật liệu được dùng lại trực tiếp, không qua tái chế."}, {"id": "3.3.2", "n": "Kéo dài tuổi thọ công trình", "d": "Phần tuổi thọ tăng thêm so với phương án cơ sở, có xét chu kỳ sửa chữa, thay thế."}, {"id": "3.3.3", "n": "Khả năng nâng cấp, mở rộng", "d": "Có thể nâng cấp, mở rộng mà không phải thay thế toàn bộ kết cấu hiện hữu."}, {"id": "3.4.1", "n": "Khả năng tháo dỡ, thay thế", "d": "Cấu kiện có thể tháo dỡ, thay thế mà không phải phá bỏ bộ phận khác."}, {"id": "3.4.2", "n": "Tiêu chuẩn hóa cấu kiện", "d": "Tỷ lệ cấu kiện dùng kích thước, quy cách theo tiêu chuẩn."}, {"id": "3.4.3", "n": "Phân tách các lớp hạ tầng", "d": "Các lớp có chu kỳ bảo trì khác nhau (nền, mặt, chiếu sáng, thoát nước…) can thiệp được độc lập."}, {"id": "3.4.4", "n": "Truy xuất thông tin vòng đời", "d": "Tỷ lệ vật liệu, cấu kiện có thông tin nguồn gốc, bảo trì được lưu và truy xuất được."}], "M": [{"id": "M_G", "p": "G", "l": 1, "ch": ["I", "II", "III"], "q": ["D1", "D2"]}, {"id": "M_I", "p": "I", "l": 2, "ch": ["1.1", "1.2"], "q": ["D3"]}, {"id": "M_II", "p": "II", "l": 2, "ch": ["2.1", "2.2", "2.3"], "q": ["D4", "D5"]}, {"id": "M_III", "p": "III", "l": 2, "ch": ["3.1", "3.2", "3.3", "3.4"], "q": ["D6", "D7", "D8"]}, {"id": "M_1.1", "p": "1.1", "l": 3, "ch": ["1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.1.5"], "q": ["D9", "D10", "D11", "D12"]}, {"id": "M_1.2", "p": "1.2", "l": 3, "ch": ["1.2.1", "1.2.2", "1.2.3"], "q": ["D13", "D14"]}, {"id": "M_2.1", "p": "2.1", "l": 3, "ch": ["2.1.1", "2.1.2", "2.1.3"], "q": ["D15", "D16"]}, {"id": "M_2.2", "p": "2.2", "l": 3, "ch": ["2.2.1", "2.2.2"], "q": ["D17"]}, {"id": "M_3.1", "p": "3.1", "l": 3, "ch": ["3.1.1", "3.1.2"], "q": ["D18"]}, {"id": "M_3.3", "p": "3.3", "l": 3, "ch": ["3.3.1", "3.3.2", "3.3.3"], "q": ["D19", "D20"]}, {"id": "M_3.4", "p": "3.4", "l": 3, "ch": ["3.4.1", "3.4.2", "3.4.3", "3.4.4"], "q": ["D21", "D22", "D23"]}]}</script>
+<script>
+{
+/* ===== Cấu hình do nhóm nghiên cứu điền trước khi phát phiếu ===== */
+const CONFIG={formUrl:"https://docs.google.com/forms/d/e/1FAIpQLSfyJkqTicV1giEkp-_4KrpPny8mGqMxtls72G9xkCYPX90JRw/viewform",formField:"entry.957475734",email:"hoquynhchau@gmail.com"}; // vd formUrl:"https://docs.google.com/forms/d/e/XXX/viewform", formField:"entry.123456"
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAME={};D.G.forEach(g=>NAME[g.id]=g.n);D.CR.forEach(c=>NAME[c.id]=c.n);D.IND.forEach(i=>NAME[i.id]=i.n);
+const DEF={};D.CR.forEach(c=>DEF[c.id]=c.d);D.IND.forEach(i=>DEF[i.id]=i.d);
+DEF.I="kết quả kinh tế của dự án và tác động xã hội trực tiếp";DEF.II="bảo vệ môi trường, thích ứng với biến đổi khí hậu, tiết kiệm tài nguyên khi vận hành, quản trị minh bạch";DEF.III="sử dụng vật liệu, giảm chất thải, kéo dài vòng đời tài sản, thiết kế hỗ trợ tuần hoàn";
+const TERMS=["ALI","VLI","LI","SLI","AI","SHI","HI","VHI","AHI"];
+const SV=[1/9,1/7,1/5,1/3,1,3,5,7,9];
+const LV=[[5,"Ngang nhau"],[6,"Hơn một chút"],[7,"Hơn rõ rệt"],[8,"Hơn nhiều"],[9,"Vượt trội hoàn toàn"]];
+const RI={3:0.58,4:0.90,5:1.12};
+const A_Q=[
+ {k:"a1",t:"A1. Đơn vị công tác",o:[["QLNN","Cơ quan quản lý nhà nước"],["CĐT-BQLDA","Chủ đầu tư, Ban quản lý dự án"],["TĐ-KT-TT","Cơ quan thẩm định, kiểm toán, thanh tra"],["TV-TK-GS","Tư vấn thiết kế, giám sát"],["NT-TC","Nhà thầu thi công"],["ĐH-VNC","Trường đại học, viện nghiên cứu"],["KHAC","Khác"]]},
+ {k:"a2",t:"A2. Số năm kinh nghiệm trong lĩnh vực đường bộ, hạ tầng giao thông",o:[["1–5 năm","1–5 năm"],["6–10 năm","6–10 năm"],["11–15 năm","11–15 năm"],["Trên 15 năm","Trên 15 năm"]]},
+ {k:"a3",t:"A3. Trình độ cao nhất",o:[["Đại học","Đại học"],["Thạc sĩ","Thạc sĩ"],["Tiến sĩ","Tiến sĩ"],["PGS, GS","Phó Giáo sư, Giáo sư"]]},
+ {k:"a4",m:1,t:"A4. Lĩnh vực có kinh nghiệm trực tiếp",s:"(có thể chọn nhiều)",o:[["A4_LapThamDinh","Lập, thẩm định dự án"],["A4_VatLieuTaiChe","Vật liệu tái chế, tái chế mặt đường"],["A4_DanhGiaVongDoi","Đánh giá vòng đời, chi phí vòng đời"],["A4_MoiTruongBDKH","Môi trường, biến đổi khí hậu"],["A4_QLDA_DauThau_KiemToan","Quản lý dự án, đấu thầu, kiểm toán"],["A4_ThietKeThiCong","Thiết kế, thi công đường bộ"]]},
+ {k:"a5",t:"A5. Mức độ hiểu biết về kinh tế tuần hoàn",o:[["1","Hạn chế"],["2","Trung bình"],["3","Tốt"],["4","Chuyên sâu"]]}];
+const B_SC=[["Chưa thực hiện","Hầu như chưa có dự án nào áp dụng"],["Rất ít","Chỉ có vài trường hợp đơn lẻ"],["Ít","Áp dụng ở rất ít dự án, chưa phổ biến"],["Hạn chế","Áp dụng ở một số dự án, kết quả còn hạn chế"],["Dưới trung bình","Áp dụng ở một số trường hợp cụ thể, chưa rộng rãi"],["Trung bình","Áp dụng ở mức nhất định, còn nhiều dư địa cải thiện"],["Trên trung bình","Áp dụng ở nhiều dự án, còn có thể phát triển thêm"],["Khá phổ biến","Áp dụng rộng rãi nhưng còn một số khó khăn"],["Phổ biến","Áp dụng ở hầu hết dự án, chỉ cần hoàn thiện thêm"],["Gần như đầy đủ","Áp dụng thành công ở gần như mọi dự án liên quan"],["Đầy đủ","Áp dụng đầy đủ ở mọi dự án liên quan, kết quả rõ rệt"]];
+const MTITLE={"M_G":"Ba nhóm chỉ số","M_I":"Tiêu chí trong nhóm I – Hiệu quả kinh tế – xã hội","M_II":"Tiêu chí trong nhóm II – Hiệu quả phát triển bền vững","M_III":"Tiêu chí trong nhóm III – Hiệu quả kinh tế tuần hoàn trong sử dụng tài nguyên"};
+const mtitle=m=>MTITLE[m.id]||("Chỉ số trong tiêu chí "+m.p+" – "+NAME[m.p]);
+
+/* ===== Trạng thái ===== */
+const blank=()=>({consent:false,A:{a4:[]},B:{},C:{},D:{},E:{}});
+let S=blank();
+try{const s=JSON.parse(localStorage.getItem('sfahp_draft')||'null');if(s&&s.A)S=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem('sfahp_draft',JSON.stringify(S))}catch(e){}};
+D.M.forEach(m=>{if(!S.D[m.id])S.D[m.id]={o:[...m.ch],ok:false,kr:false,v:{},keep:false};const st=S.D[m.id];if(!st.r){st.r={};if(st.ok)st.o.forEach((c,i)=>st.r[c]=String(i+1))}});
+
+/* ===== Phần A ===== */
+function renderA(){
+ $('#consent').checked=S.consent;
+ $('#partA').innerHTML=A_Q.map(q=>`<div data-req="${q.k}"><p class="q">${esc(q.t)} ${q.s?`<small>${esc(q.s)}</small>`:''}</p><div class="opts">${q.o.map(([v,l])=>`<label class="chip"><input type="${q.m?'checkbox':'radio'}" name="${q.k}" value="${esc(v)}" ${(q.m?S.A.a4.includes(v):S.A[q.k]===v)?'checked':''}>${esc(l)}</label>`).join('')}</div>${q.k==='a1'?`<input type="text" id="a1o" placeholder="Nếu chọn Khác, ghi rõ đơn vị" value="${esc(S.A.a1o||'')}" style="margin-top:8px">`:''}<div class="flag">Câu này chưa trả lời.</div></div>`).join('');
+}
+$('#secA').addEventListener('change',e=>{const t=e.target;
+ if(t.id==='consent')S.consent=t.checked;
+ else if(t.name==='a4'){S.A.a4=[...document.querySelectorAll('input[name=a4]:checked')].map(x=>x.value)}
+ else if(t.name)S.A[t.name]=t.value;
+ update()});
+$('#secA').addEventListener('input',e=>{if(e.target.id==='a1o')S.A.a1o=e.target.value;save()});
+
+/* ===== Phần B ===== */
+function renderB(){
+ $('#scaleB').innerHTML='<table>'+B_SC.map((r,i)=>`<tr><td class="n">${i}</td><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')+'</table>';
+ const grp=[["I","1."],["II","2."],["III","3."]];
+ $('#partB').innerHTML=grp.map(([g,p])=>`<div class="card"><h3 style="margin-top:0">Nhóm ${g}. ${esc(NAME[g])}</h3>${D.IND.filter(x=>x.id.startsWith(p)).map(x=>`<div data-req="B${x.id}"><p class="q">${x.id}. ${esc(x.n)}<br><small>${esc(x.d)}</small></p><div class="opts">${[...Array(11).keys()].map(k=>`<label class="chip" style="min-width:44px;justify-content:center"><input type="radio" name="B${x.id}" value="${k}" ${S.B[x.id]===String(k)?'checked':''}>${k}</label>`).join('')}<label class="chip"><input type="radio" name="B${x.id}" value="kr" ${S.B[x.id]==='kr'?'checked':''}>Không rõ</label></div><div class="flag">Chưa chọn mức.</div></div>`).join('')}</div>`).join('');
+}
+$('#partB').addEventListener('change',e=>{S.B[e.target.name.slice(1)]=e.target.value;update()});
+
+/* ===== Phần C ===== */
+function renderC(){
+ $('#partC').innerHTML=D.G.map(g=>`<div data-req="C${g.id}"><p class="q">${esc(g.n)}</p><div class="opts">${[1,2,3].map(r=>`<label class="chip"><input type="radio" name="C${g.id}" value="${r}" ${S.C[g.id]==r?'checked':''}>Thứ ${r}</label>`).join('')}</div><div class="flag">Chưa xếp hạng.</div></div>`).join('')+'<div class="flag" id="cdup">Mỗi thứ hạng chỉ dùng cho một nhóm.</div>';
+}
+$('#partC').addEventListener('change',e=>{S.C[e.target.name.slice(1)]=Number(e.target.value);update()});
+
+/* ===== Phần D: xếp hạng + so sánh cặp + CR ===== */
+function tplPairs(m){const r=[];m.ch.forEach((a,i)=>m.ch.slice(i+1).forEach((b,k)=>r.push({a,b,q:`${m.q[i]}.${k+1}`})));return r}
+function codesOf(m){const st=S.D[m.id];const out=[];for(const p of tplPairs(m)){const ia=st.o.indexOf(p.a),ib=st.o.indexOf(p.b);
+ const hi=ia<ib?p.a:p.b,lo=ia<ib?p.b:p.a;const v=st.v[hi+'>'+lo];if(v==null)return null;out.push(ia<ib?v:10-v)}return out}
+function crOf(m,codes){const n=m.ch.length;const A=m.ch.map(()=>m.ch.map(()=>1));let k=0;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const v=SV[codes[k++]-1];A[i][j]=v;A[j][i]=1/v}
+ let w=Array(n).fill(1/n);for(let it=0;it<200;it++){const x=A.map(r=>r.reduce((s,a,j)=>s+a*w[j],0));const t=x.reduce((s,a)=>s+a,0);w=x.map(a=>a/t)}
+ const Aw=A.map(r=>r.reduce((s,a,j)=>s+a*w[j],0));const lam=Aw.reduce((s,a,i)=>s+a/w[i],0)/n;
+ const cr=n<3?0:Math.max(0,(lam-n)/(n-1)/RI[n]);
+ let worst=null,dev=0;k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.abs(Math.log(A[i][j])-Math.log(w[i]/w[j]));if(d>dev){dev=d;worst={i,j,ideal:w[i]/w[j]}}k++}
+ return{cr,w,worst}}
+function span(st){let r=1;for(let k=0;k<st.o.length-1;k++){const v=st.v[st.o[k]+'>'+st.o[k+1]];if(v==null)return null;r*=SV[v-1]}return r}
+function suggest(st,i,j){if(j-i<2)return null;let r=1;for(let k=i;k<j;k++){const v=st.v[st.o[k]+'>'+st.o[k+1]];if(v==null)return null;r*=SV[v-1]}return Math.min(9,Math.max(5,nearestLevel(r)))}
+function nearestLevel(r){let b=0,bd=1e9;SV.forEach((v,i)=>{const d=Math.abs(Math.log(v)-Math.log(r));if(d<bd){bd=d;b=i+1}});return b}
+function lvName(code){const c=code>=5?code:10-code;return LV.find(x=>x[0]===c)[1]}
+function mxState(m){const st=S.D[m.id];if(st.kr)return'kr';if(!st.ok)return'rank';const c=codesOf(m);if(!c)return'pairs';if(m.ch.length<3)return'done';const {cr}=crOf(m,c);return cr<0.1||st.keep?'done':'cr'}
+function rankCheck(m){const st=S.D[m.id],n=m.ch.length;const vals=m.ch.map(c=>(st.r[c]||'').trim());
+ const bad=m.ch.filter((c,i)=>vals[i]!==''&&!(/^\d+$/.test(vals[i])&&+vals[i]>=1&&+vals[i]<=n));
+ const filled=vals.filter(v=>v!=='').length;
+ const cnt={};vals.forEach(v=>{if(v!=='')cnt[v]=(cnt[v]||0)+1});
+ const dup=m.ch.filter((c,i)=>vals[i]!==''&&cnt[vals[i]]>1);
+ const ok=!bad.length&&!dup.length&&filled===n;
+ let msg='';if(bad.length)msg=`Chỉ điền số từ 1 đến ${n}.`;else if(dup.length)msg=`Mỗi số từ 1 đến ${n} chỉ dùng một lần. Nếu hai yếu tố quan trọng ngang nhau, Quý chuyên gia xếp trước, sau tùy ý rồi chọn “Ngang nhau” ở bước 2.`;
+ return{ok,bad,dup,msg,filled}}
+function applyRank(m){const st=S.D[m.id],rc=rankCheck(m);
+ if(rc.ok){const o=[...m.ch].sort((a,b)=>+st.r[a]-+st.r[b]);if(!st.ok||o.join()!==st.o.join()){st.o=o;st.keep=false}st.ok=true}else st.ok=false;return rc}
+function s2html(m){const st=S.D[m.id],n=m.ch.length;let h='';const rc=rankCheck(m);
+ if(rc.msg)h+=`<div class="verdict bad">${rc.msg}</div>`;
+ if(!st.ok){if(!rc.msg)h+=`<p class="small mut">Sau khi điền đủ ${n} ô thứ hạng, phần so sánh mức độ sẽ hiện ra ngay bên dưới.</p>`;return h}
+ h+=`<p class="step">BƯỚC 2 – YẾU TỐ XẾP TRÊN QUAN TRỌNG HƠN YẾU TỐ XẾP DƯỚI Ở MỨC NÀO?</p>`;
+ const ord=[];for(let g=1;g<n;g++)for(let i=0;i+g<n;i++)ord.push([i,i+g]);
+ ord.forEach(([i,j],k)=>{const hi=st.o[i],lo=st.o[j],key=hi+'>'+lo;const sg=suggest(st,i,j);
+  if(k===n-1&&n>2){const sp=span(st);
+   if(sp!=null&&sp>15)h+=`<div class="verdict bad"><b>Chênh lệch giữa yếu tố xếp đầu và xếp cuối đang vượt giới hạn của thang đo</b> (lớn hơn mức “Vượt trội hoàn toàn”). Với ${n} yếu tố, nên hạ một vài cặp liền kề phía trên xuống mức thấp hơn (ví dụ “Ngang nhau” hoặc “Hơn một chút”); nếu không, các so sánh sẽ khó nhất quán.</div>`;
+   h+=`<p class="small mut" style="margin:14px 0 0">Các cặp dưới đây cách nhau trong thứ tự. Ô viền nét đứt là mức gợi ý cho nhất quán với các cặp liền kề phía trên; Quý chuyên gia có thể chọn mức khác.</p>`}
+  h+=`<div class="pair" data-req="${m.id}|${key}"><p class="lbl"><span class="rk">${i+1}</span> <b>${esc(NAME[hi])}</b> so với <span class="rk">${j+1}</span> <b>${esc(NAME[lo])}</b></p><div class="opts">${LV.map(([c,l])=>`<label class="chip${sg===c?' sug':''}"><input type="radio" name="${m.id}|${key}" value="${c}" ${st.v[key]===c?'checked':''}>${l}</label>`).join('')}</div><div class="flag">Chưa chọn mức.</div></div>`});
+ const c=codesOf(m);
+ if(c&&n>=3){const {cr,w,worst}=crOf(m,c);
+  if(cr<0.1)h+=`<div class="verdict ok">Các so sánh trong nhóm này nhất quán (CR = ${cr.toFixed(3).replace('.',',')}).</div>`;
+  else{const a=m.ch[worst.i],b=m.ch[worst.j];const ia=st.o.indexOf(a),ib=st.o.indexOf(b);const hi=ia<ib?a:b,lo=ia<ib?b:a;const idl=nearestLevel(ia<ib?worst.ideal:1/worst.ideal);
+   const cur=st.v[hi+'>'+lo];const sat=Math.min(9,Math.max(5,idl>=5?idl:10-idl))===cur;
+   h+=`<div class="verdict bad"><b>Các so sánh trong nhóm này chưa thật nhất quán</b> (CR = ${cr.toFixed(3).replace('.',',')}, ngưỡng 0,10). ${sat?'Nguyên nhân chính: các mức chọn ở cặp liền kề cộng dồn vượt quá giới hạn của thang đo. Gợi ý hạ mức ở một vài cặp liền kề (ví dụ từ “Hơn rõ rệt” xuống “Hơn một chút”).':`Gợi ý xem lại cặp <b>${esc(NAME[hi])}</b> so với <b>${esc(NAME[lo])}</b>: căn cứ các cặp còn lại, mức phù hợp hơn là “${lvName(idl)}”.`} Quý chuyên gia có thể sửa bất kỳ cặp nào.<label class="keep"><input type="checkbox" data-keep="${m.id}" ${st.keep?'checked':''}> Tôi đã xem lại và giữ nguyên ý kiến</label></div>`}}
+ return h}
+function renderS2(m){const box=document.querySelector(`#mx_${CSS.escape(m.id)} .s2`);if(box)box.innerHTML=s2html(m);
+ const rc=rankCheck(m);document.querySelectorAll(`#mx_${CSS.escape(m.id)} input.rkin`).forEach(x=>x.classList.toggle('err',rc.bad.includes(x.dataset.c)||rc.dup.includes(x.dataset.c)))}
+function renderM(m){
+ const st=S.D[m.id],n=m.ch.length,el=document.getElementById('mx_'+m.id);
+ const defs='<ul class="defs">'+m.ch.map(c=>`<li><b>${esc(NAME[c])}:</b> ${esc((DEF[c]||'').replace(/\.$/,''))}.</li>`).join('')+'</ul>';
+ let h=`<div class="mxh"><h3>${esc(m.q[0])}${m.q.length>1?'–'+esc(m.q[m.q.length-1]):''}. ${esc(mtitle(m))}</h3>${defs}</div><div class="mxb">`;
+ if(!st.kr){
+  h+=`<p class="step">BƯỚC 1 – ĐIỀN THỨ HẠNG (1 = QUAN TRỌNG NHẤT, ${n} = ÍT QUAN TRỌNG NHẤT)</p><table class="rktab"><thead><tr><th>Yếu tố</th><th>Thứ hạng</th></tr></thead><tbody>${m.ch.map(c=>`<tr><td>${esc(NAME[c])}</td><td><input class="rkin" type="text" inputmode="numeric" maxlength="1" autocomplete="off" data-m="${m.id}" data-c="${c}" value="${esc(st.r[c]||'')}" aria-label="Thứ hạng của ${esc(NAME[c])}"></td></tr>`).join('')}</tbody></table><div class="s2">${s2html(m)}</div>`;
+ }
+ h+=`<label class="kr"><input type="checkbox" data-kr="${m.id}" ${st.kr?'checked':''}> Tôi không đủ hiểu biết để so sánh nhóm này</label></div>`;
+ el.innerHTML=h;renderS2(m);
+}
+function renderD(){$('#partD').innerHTML=D.M.map(m=>`<div class="mx" id="mx_${m.id}"></div>`).join('');D.M.forEach(renderM)}
+$('#partD').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('rkin'))return;const m=D.M.find(x=>x.id===t.dataset.m);const st=S.D[m.id];
+ st.r[t.dataset.c]=t.value.replace(/\D/g,'').slice(0,1);if(t.value!==st.r[t.dataset.c])t.value=st.r[t.dataset.c];
+ const n=m.ch.length,emp=m.ch.filter(c=>!st.r[c]);
+ if(emp.length===1&&n>2){const used=new Set(m.ch.map(c=>st.r[c]).filter(Boolean));const left=[...Array(n).keys()].map(k=>String(k+1)).filter(v=>!used.has(v));
+  if(left.length===1&&used.size===n-1){st.r[emp[0]]=left[0];const x=document.querySelector(`#mx_${CSS.escape(m.id)} input.rkin[data-c="${CSS.escape(emp[0])}"]`);if(x)x.value=left[0]}}
+ applyRank(m);renderS2(m);update();
+ if(t.value){const ins=[...document.querySelectorAll(`#mx_${CSS.escape(m.id)} input.rkin`)];const nx=ins.slice(ins.indexOf(t)+1).find(x=>!x.value);if(nx)nx.focus()}});
+$('#partD').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.kr){S.D[t.dataset.kr].kr=t.checked;renderM(D.M.find(x=>x.id===t.dataset.kr))}
+ else if(t.dataset.keep){S.D[t.dataset.keep].keep=t.checked}
+ else if(t.name&&t.name.includes('|')){const [mid,key]=t.name.split('|');const m=D.M.find(x=>x.id===mid);S.D[mid].v[key]=Number(t.value);S.D[mid].keep=false;renderS2(m);const x=document.querySelector(`input[name="${CSS.escape(t.name)}"][value="${t.value}"]`);if(x)x.focus()}
+ update()});
+
+/* ===== Phần E ===== */
+function renderE(){$('#partE').innerHTML=`<p class="q">E1. Có chỉ số nào còn thiếu, nên bỏ hoặc nên diễn đạt lại không?</p><textarea id="e1">${esc(S.E.e1||'')}</textarea><p class="q">E2. Chỉ số nào khó thu thập số liệu nhất từ hồ sơ dự án, vì sao?</p><textarea id="e2">${esc(S.E.e2||'')}</textarea><p class="q">E3. Quý chuyên gia có muốn nhận bản tóm tắt kết quả nghiên cứu không?</p><div class="opts">${[["1","Có"],["0","Không"]].map(([v,l])=>`<label class="chip"><input type="radio" name="e3" value="${v}" ${S.E.e3===v?'checked':''}>${l}</label>`).join('')}</div>`}
+$('#partE').addEventListener('input',e=>{if(e.target.id)S.E[e.target.id]=e.target.value;save()});
+$('#partE').addEventListener('change',e=>{if(e.target.name==='e3')S.E.e3=e.target.value;save()});
+
+/* ===== Kiểm tra, tiến độ ===== */
+function missing(){const L=[];
+ if(!S.consent)L.push(['secA','Chưa đánh dấu đồng ý tham gia']);
+ A_Q.forEach(q=>{if(q.m?!S.A.a4.length:!S.A[q.k])L.push(['secA',q.t.split('.')[0]+' chưa trả lời'])});
+ const nb=D.IND.filter(x=>S.B[x.id]==null).length;if(nb)L.push(['secB',`Phần B còn ${nb} chỉ số chưa chấm`]);
+ const r=D.G.map(g=>S.C[g.id]);if(r.some(x=>!x))L.push(['secC','C1 chưa xếp đủ 3 nhóm']);else if(new Set(r).size<3)L.push(['secC','C1 có thứ hạng bị trùng']);
+ D.M.forEach(m=>{const s=mxState(m);const lab=m.q[0]+(m.q.length>1?'–'+m.q[m.q.length-1]:'');
+  if(s==='rank')L.push(['mx_'+m.id,`${lab}: chưa điền đủ thứ hạng`]);if(s==='pairs')L.push(['mx_'+m.id,`${lab}: còn cặp chưa chọn mức`]);if(s==='cr')L.push(['mx_'+m.id,`${lab}: chưa nhất quán – sửa hoặc xác nhận giữ nguyên`])});
+ return L}
+function update(){save();
+ const tot=1+A_Q.length+D.IND.length+3+D.M.length;let done=(S.consent?1:0)+A_Q.filter(q=>q.m?S.A.a4.length:S.A[q.k]).length+D.IND.filter(x=>S.B[x.id]!=null).length+D.G.filter(g=>S.C[g.id]).length+D.M.filter(m=>['done','kr'].includes(mxState(m))).length;
+ const p=Math.round(done/tot*100);$('#bar').style.width=p+'%';$('#pct').textContent=p+'%';
+ const L=missing();
+ $('#check').innerHTML=L.length?`<p>Còn <b>${L.length}</b> mục cần hoàn thành:</p><ul class="issues">${L.slice(0,12).map(([id,t])=>`<li><a href="#${id}">${esc(t)}</a></li>`).join('')}${L.length>12?'<li>…</li>':''}</ul>`:`<p style="color:var(--ok);font-weight:600">Phiếu đã đầy đủ. Bấm “Hoàn tất và tạo mã phiếu”.</p>`;
+ document.querySelectorAll('[data-req]').forEach(el=>{const k=el.dataset.req;let miss=false;
+  if(k.startsWith('a'))miss=k==='a4'?!S.A.a4.length:!S.A[k];else if(k.startsWith('B'))miss=S.B[k.slice(1)]==null;else if(k.startsWith('C'))miss=!S.C[k.slice(1)];else if(k.includes('|')){const [mid,key]=k.split('|');miss=S.D[mid].v[key]==null}
+  el.classList.toggle('need',miss);const f=el.querySelector('.flag');if(f)f.classList.toggle('on',miss)});
+ return L}
+$('#showneed').addEventListener('click',()=>{document.body.classList.add('show-need');const L=update();if(L.length){const t=document.getElementById(L[0][0]);if(t)t.scrollIntoView({behavior:'smooth'})}});
+
+/* ===== Mã phiếu ===== */
+const b64e=s=>{const u=new TextEncoder().encode(s);let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+function pad(n){return String(n).padStart(2,'0')}
+function buildCode(){const d=new Date();const R={v:1,t:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,A:S.A,B:S.B,C:S.C,D:{},E:S.E};
+ D.M.forEach(m=>{const st=S.D[m.id];R.D[m.id]=st.kr?{kr:1}:{o:st.o,x:codesOf(m),keep:st.keep?1:0}});
+ return 'SFAHP1.'+b64e(JSON.stringify(R))}
+$('#mk').addEventListener('click',()=>{const L=update();if(L.length){document.body.classList.add('show-need');const t=document.getElementById(L[0][0]);if(t)t.scrollIntoView({behavior:'smooth'});return}
+ const c=buildCode();$('#code').value=c;$('#out').hidden=false;
+ const a=$('#sendform');if(CONFIG.formUrl&&CONFIG.formField){a.hidden=false;const u=CONFIG.formUrl+'?usp=pp_url&'+encodeURIComponent(CONFIG.formField)+'='+encodeURIComponent(c);a.href=u.length<7000?u:CONFIG.formUrl;$('#sendnote').textContent=u.length<7000?'Bấm “Gửi phiếu qua Google Form”, kiểm tra mã đã có sẵn trong ô trả lời rồi bấm Gửi. Nếu ô trả lời còn trống, bấm “Sao chép mã phiếu” rồi dán vào ô đó.':'Bấm “Sao chép mã phiếu”, sau đó bấm “Gửi phiếu qua Google Form” và dán mã vào ô trả lời rồi bấm Gửi.'}
+ else $('#sendnote').textContent='Vui lòng sao chép mã phiếu và gửi qua email cho nhóm nghiên cứu'+(CONFIG.email?' ('+CONFIG.email+')':'')+'. Mã phiếu chứa toàn bộ câu trả lời của Quý chuyên gia.';
+ $('#out').scrollIntoView({behavior:'smooth'})});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code').value);$('#copy').textContent='Đã sao chép'}catch(e){$('#code').select();$('#copy').textContent='Bấm Ctrl+C để sao chép'}});
+
+/* ===== Khu gộp phiếu (#gop-phieu) ===== */
+const csvq=v=>{const s=v==null?'':String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const toCSV=(h,rows)=>[h,...rows].map(r=>r.map(csvq).join(',')).join('\n');
+const A5L={"1":"Hạn chế","2":"Trung bình","3":"Tốt","4":"Chuyên sâu"};
+function merge(codes){const R=codes.map(c=>JSON.parse(b64d(c.trim().replace(/^SFAHP1\./,''))));
+ const E=R.map((r,i)=>({id:'E'+pad(i+1),r}));
+ const h1=['Expert_ID','Years_Experience_Category','Years_Experience_Exact_if_available','Work_Field_Code','Work_Field_Other_Coded','Education_Code','Professional_Title_Code','Stakeholder_Group_Code','Included_in_analysis','Notes',...A_Q[3].o.map(x=>x[0]),'A5_CE_Knowledge_Ord','A5_CE_Knowledge_Label'];
+ const r1=E.map(({id,r})=>[id,r.A.a2,'',r.A.a1==='KHAC'?'Khác':r.A.a1,r.A.a1==='KHAC'?r.A.a1o:'',r.A.a3,'','DOM-'+(r.A.a1==='KHAC'?'KHAC':r.A.a1),'yes',`Ngày trả lời ${r.t}. E1: ${r.E.e1||''} E2: ${r.E.e2||''}`,...A_Q[3].o.map(x=>r.A.a4.includes(x[0])?1:0),Number(r.A.a5),A5L[r.A.a5]]);
+ const h4=['Matrix_ID','Expert_ID','Level','Parent_Node_ID','Child_A_ID','Child_B_ID','Preferred_ID','Intensity_Code','Judgment_Status','Question_ID','Raw_Coded_Value','Coding_Rule_or_Orientation','Notes'];
+ const r4=[],crRows=[];
+ E.forEach(({id,r})=>D.M.forEach(m=>{const d=r.D[m.id];const P=tplPairs(m);
+  P.forEach((p,k)=>{const c=d.kr?null:d.x[k];r4.push([m.id,id,m.l,m.p,p.a,p.b,c==null?'':(c>=5?p.a:p.b),c??'',c==null?'dont_know':'valid',p.q,c==null?'Không rõ':TERMS[c-1],'Shen_1_9; mã của A so với B; a_AB = Score_Index',d.keep?'Chuyên gia xác nhận giữ nguyên dù CR ≥ 0,10':''])});
+  if(m.ch.length>=3)crRows.push([id,m.id,d.kr?null:crOf(m,d.x).cr,d.kr?'không đủ hiểu biết':(d.keep?'giữ nguyên':'')])}));
+ const h5=['Expert_ID','Criterion_ID','Criterion_Label','Assessment_Type','Raw_Expertise_Rank_or_Score','Rank_Interpretation','Question_ID','Notes'];
+ const r5=E.flatMap(({id,r})=>D.G.map(g=>[id,g.id,g.n,'rank',r.C[g.id],'1 = am hiểu nhất, 3 = ít am hiểu nhất','C1','']));
+ const h6=['Expert_ID','Factor_ID','Performance_Score_0_10','Performance_Status','Question_ID','Notes'];
+ const r6=E.flatMap(({id,r})=>D.IND.map(x=>{const v=r.B[x.id];return[id,x.id,v==='kr'?'':Number(v),v==='kr'?'dont_know':'valid','B','']}));
+ const blk=(t,h,rows)=>`<div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b>${esc(t)} – ${rows.length} dòng</b><button class="btn ghost cp">Sao chép CSV</button></div><textarea class="code" readonly>${esc(toCSV(h,rows))}</textarea></div>`;
+ const bad=crRows.filter(x=>x[2]!=null&&x[2]>=0.1);
+ $('#adminout').innerHTML=`<div class="card"><b>${E.length} phiếu</b> · ${crRows.length} ma trận cấp ≥ 3 · <span class="${bad.length?'warn':''}">${bad.length} ma trận CR ≥ 0,10</span> · ${crRows.filter(x=>x[2]==null).length} ma trận “không đủ hiểu biết”<div class="scroll" style="margin-top:10px"><table><tr><th>Mã</th><th>Đơn vị</th><th>Ngày</th>${D.M.filter(m=>m.ch.length>=3).map(m=>`<th>${m.id}</th>`).join('')}</tr>${E.map(({id,r})=>`<tr><td>${id}</td><td>${esc(r.A.a1)}</td><td>${esc(r.t)}</td>${crRows.filter(x=>x[0]===id).map(x=>`<td class="n ${x[2]!=null&&x[2]>=0.1?'warn':''}">${x[2]==null?'–':x[2].toFixed(3)}</td>`).join('')}</tr>`).join('')}</table></div></div>`+
+ blk('01_EXPERTS',h1,r1)+blk('04_PAIRWISE_LONG',h4,r4)+blk('05_EXPERTISE',h5,r5)+blk('06_PERFORMANCE',h6,r6)+blk('Bảng CR (đối chiếu)',['Expert_ID','Matrix_ID','CR','Ghi_chu'],crRows.map(x=>[x[0],x[1],x[2]==null?'':x[2].toFixed(4),x[3]]));
+}
+$('#merge').addEventListener('click',()=>{const L=$('#codes').value.split(/\s+/).filter(x=>x.startsWith('SFAHP1.'));if(!L.length){$('#adminout').innerHTML='<p class="warn">Chưa có mã phiếu hợp lệ.</p>';return}try{merge(L)}catch(e){$('#adminout').innerHTML='<p class="warn">Không đọc được một mã phiếu: '+esc(e.message)+'</p>'}});
+$('#adminout').addEventListener('click',async e=>{if(!e.target.classList.contains('cp'))return;const ta=e.target.closest('.card').querySelector('textarea');try{await navigator.clipboard.writeText(ta.value);e.target.textContent='Đã sao chép'}catch(x){ta.select();e.target.textContent='Bấm Ctrl+C'}});
+$('#demo').addEventListener('click',()=>{const mk=(a1,a5,seed)=>{let s=seed;const rnd=()=>(s=(s*9301+49297)%233280)/233280;const r={v:1,t:'2026-12-11 09:00',A:{a1,a2:'11–15 năm',a3:'Thạc sĩ',a4:['A4_LapThamDinh'],a5},B:{},C:{I:1,II:2,III:3},D:{},E:{}};
+ D.IND.forEach(x=>r.B[x.id]=String(Math.floor(rnd()*8)));D.M.forEach(m=>{const w=m.ch.map(()=>0.5+rnd()*2);const o=[...m.ch].sort((a,b)=>w[m.ch.indexOf(b)]-w[m.ch.indexOf(a)]);r.D[m.id]={o,x:tplPairs(m).map(p=>nearestLevel(w[m.ch.indexOf(p.a)]/w[m.ch.indexOf(p.b)])),keep:0}});
+ return'SFAHP1.'+b64e(JSON.stringify(r))};$('#codes').value=[mk('QLNN','2',7),mk('TV-TK-GS','3',11),mk('ĐH-VNC','4',19)].join('\n');$('#merge').click()});
+
+/* ===== Điều hướng ===== */
+function route(){const adm=location.hash==='#gop-phieu';$('#survey').hidden=adm;$('#admin').hidden=!adm;$('#toptitle').textContent=adm?'Gộp phiếu khảo sát':'Phiếu khảo sát chuyên gia';document.querySelector('.road').style.visibility=adm?'hidden':'visible';$('#pct').style.visibility=adm?'hidden':'visible'}
+window.addEventListener('hashchange',route);
+if(CONFIG.email)$('#contactline').textContent=CONFIG.email;
+renderA();renderB();renderC();renderD();renderE();update();route();
+}
+
+</script>
+</body>
+</html>
